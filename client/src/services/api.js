@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-// Use environment variable for production, fallback to relative path for dev
+// Use environment variable for production, fallback to relative path for dev/same-origin
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 
 // Create axios instance

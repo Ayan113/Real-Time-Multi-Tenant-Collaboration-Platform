@@ -43,21 +43,36 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // API routes
 app.use('/api', routes);
 
-// Root route
-app.get('/', (req, res) => {
-    res.json({
-        success: true,
-        message: 'Real-Time Multi-Tenant Collaboration Platform API',
-        version: '1.0.0',
-        docs: '/api/health',
-    });
-});
+// Serve frontend in production
+const path = require('path');
+if (process.env.NODE_ENV === 'production') {
+    // Serve static files from the React app build
+    app.use(express.static(path.join(__dirname, '../client/dist')));
 
-// 404 handler
-app.use((req, res) => {
+    // Handle React routing - serve index.html for non-API routes
+    app.get('*', (req, res, next) => {
+        if (req.path.startsWith('/api') || req.path.startsWith('/socket.io')) {
+            return next();
+        }
+        res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+    });
+} else {
+    // Root route for development
+    app.get('/', (req, res) => {
+        res.json({
+            success: true,
+            message: 'Real-Time Multi-Tenant Collaboration Platform API',
+            version: '1.0.0',
+            docs: '/api/health',
+        });
+    });
+}
+
+// 404 handler for API routes
+app.use('/api/*', (req, res) => {
     res.status(404).json({
         success: false,
-        message: 'Route not found',
+        message: 'API route not found',
     });
 });
 

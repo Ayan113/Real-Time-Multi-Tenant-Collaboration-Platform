@@ -1,0 +1,19 @@
+{
+    "install": "cd server && npm install && cd ../client && npm install && npm run build",
+    "start": "cd server && npm start",
+    "watch": {
+        "install": {
+            "include": [
+                "^package\\.json$",
+                "^client/package\\.json$",
+                "^server/package\\.json$"
+            ]
+        },
+        "restart": {
+            "include": [
+                "^server/"
+            ]
+        },
+        "throttle": 100
+    }
+}
